@@ -1,0 +1,32 @@
+# Unreal Engine generated folders
+Binaries/
+Build/
+DerivedDataCache/
+Intermediate/
+Saved/
+.vs/
+.vscode/
+.idea/
+
+# Generated project files
+*.VC.db
+*.opensdf
+*.opendb
+*.sdf
+*.sln
+*.suo
+*.xcodeproj
+*.xcworkspace
+*.code-workspace
+Makefile
+CMakeLists.txt
+.ignore
+compile_commands.json
+
+# Precompiled assets
+*.pdb
+*.mdb
+
+# Crash reports
+Saved/Crashes/
+Saved/Logs/
