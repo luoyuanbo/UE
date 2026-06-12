@@ -1,0 +1,43 @@
+UE 进入 / 退出关卡 Demo — 搭建步骤
+=====================================
+
+一、工程准备
+1. 新建 UE5 C++ 第三人称或空白模板工程，或把本目录 Source/LevelTransitionDemo 复制到你的工程 Source 下。
+2. 在 *.Build.cs 与 Target.cs 里确保模块名一致；把本 Demo 模块加入工程。
+3. 编译工程。
+
+二、创建两个关卡
+1. L_Hub   — 大厅 / 主菜单关（放「进入游戏」触发器）
+2. L_Game  — 游戏关（放「退出关卡」触发器）
+
+Edit -> Project Settings -> Project -> Maps & Modes:
+- Editor Startup Map = L_Hub
+- Game Default Map    = L_Hub
+
+三、GameInstance
+1. 内容浏览器 -> 右键 -> Blueprint Class -> 父类选 LevelTravelGameInstance
+2. 命名 BP_LevelTravelGameInstance
+3. Project Settings -> Maps & Modes -> Game Instance Class = BP_LevelTravelGameInstance
+4. 在 BP 里可改 HubLevelName / GameLevelName 与关卡资产名一致
+
+四、触发器（方式 A：碰撞盒，推荐 Demo）
+1. 蓝图类父类选 LevelTransitionVolume -> BP_TransitionToGame
+   - 放在 L_Hub，Target = Game，缩放 Box 到门口
+2. 再建 BP_TransitionToHub
+   - 放在 L_Game，Target = Hub
+3. 玩家 Pawn 需 Is Player Controlled；默认检测 Actor Tag "Player"
+   （第三人称模板默认有；没有则在 Pawn 里 Add Tag）
+
+五、触发器（方式 B：UI 按钮）
+1. Widget 按钮 OnClicked ->
+   Level Transition Function Library -> Exit To Hub Level / Enter Game Level
+
+六、验证
+1. PIE 运行 L_Hub，走进触发盒 -> 进入 L_Game
+2. 在 L_Game 走进退出触发盒 -> 回到 L_Hub
+3. 屏幕左上有 Loading / Entered 调试信息（可在 GameInstance 关 bShowLoadingScreen）
+
+七、可选增强
+- 在 BP_LevelTravelGameInstance 里 Travel 前播 UMG 黑屏 Fade
+- PlayerScore 在进关后 Print 验证跨关卡数据保留
+- 多关卡：Trigger Target 选 Custom，填关卡名
